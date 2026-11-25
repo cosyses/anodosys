@@ -35,6 +35,10 @@ ads rebuild    # builds and pushes it again
 
 Each release directory only sets the release and the OpenSSH version. The distribution file next to it (`ubuntu.json`, `alpine.json`, `debian.json`, `rhel.json`, `fedora.json`, `opensuse.json`) sets the base and target image; Debian, RHEL, Fedora and openSUSE share `build/OS/linux.json`. To add a release, copy a release directory and change its values. The install script (`script/docker/software/`) installs the latest Cosyses release, so routines the image needs must be released first.
 
+## Docker Hub texts
+
+The short description and overview of each image on Docker Hub are kept in `build/OS/<Distribution>/dockerhub.md` and entered by hand on the repository's General tab on hub.docker.com. The overviews list the tags, so a new or removed release means updating the file and pasting the overview again.
+
 ## Container init
 
 `script/docker/cosyses.sh` is the entrypoint. It runs the scripts in `/usr/local/lib/start` in order (fixing bind mount owners, `cosyses update`, the SSH server), then waits, and runs `/usr/local/lib/stop` when the container stops. `started.sh` tells Anodosys when a container is up. In `/usr/local/etc/.anodosys`, `NO_COSYSES_UPDATE` and `NO_SSH_SERVER` turn off the update and the SSH server on start.
