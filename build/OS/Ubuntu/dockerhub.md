@@ -15,7 +15,7 @@ Ubuntu with [Cosyses](https://www.cosyses.app) preinstalled: tested, reproducibl
 | Tag | Architecture |
 |---|---|
 | `16.04`, `18.04`, `20.04`, `22.04`, `24.04`, `26.04` | amd64 |
-| `20.04-arm`, `22.04-arm`, `24.04-arm` | arm64 |
+| `20.04-arm`, `22.04-arm`, `24.04-arm`, `26.04-arm` | arm64 |
 
 ## Usage
 

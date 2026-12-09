@@ -1,0 +1,14 @@
+{
+    "require": [
+        "../ubuntu.json"
+    ],
+    "global": {
+        "systemName": "ubuntu2604arm",
+        "ubuntuVersion": "26.04",
+        "openSshVersion": "10.2"
+    },
+    "os": {
+        "buildImageTag": "{{ubuntuVersion}}-arm",
+        "containerPlatform": "linux/arm64"
+    }
+}
