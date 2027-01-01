@@ -33,6 +33,8 @@ ads build      # fails if the image exists already
 ads rebuild    # builds and pushes it again
 ```
 
+The Ubuntu images install all available package updates while they are built (`apt-get upgrade`), so `ads rebuild` closes known holes in the system packages.
+
 Each release directory only sets the release and the OpenSSH version. The distribution file next to it (`ubuntu.json`, `alpine.json`, `debian.json`, `rhel.json`, `fedora.json`, `opensuse.json`) sets the base and target image; Debian, RHEL, Fedora and openSUSE share `build/OS/linux.json`. To add a release, copy a release directory and change its values. The install script (`script/docker/software/`) installs the latest Cosyses release, so routines the image needs must be released first.
 
 ## Docker Hub texts

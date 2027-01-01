@@ -27,6 +27,8 @@ if [[ -z "${openSshVersion}" ]]; then
 fi
 
 apt-get update
+# Ubuntu's own image is only renewed now and then, its packages can be weeks behind the security updates
+DEBIAN_FRONTEND="noninteractive" apt-get upgrade -y 2>&1
 DEBIAN_FRONTEND="noninteractive" apt-get install -y wget 2>&1
 DEBIAN_FRONTEND="noninteractive" apt-get install -y bash 2>&1
 
