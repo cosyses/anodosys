@@ -21,7 +21,7 @@ The extension is listed in the public [Anodosys registry](https://github.com/ano
 | `cosyses/fedora` | 44, 45 (also `-arm`) | `fedora` |
 | `cosyses/opensuse` | 15.6, 16.0 (also `-arm`) | `opensuse/leap` |
 
-The `-arm` images are built on amd64 under QEMU from the same base images (`<release>-arm` directories with `containerPlatform: linux/arm64`). Docker's containerd image store keeps the platforms of a tag apart, so the arm64 pull does not replace the local amd64 base image.
+The `-arm` images are built on amd64 under QEMU from the same base images (`<release>-arm` directories with `containerPlatform: linux/arm64`). Docker's containerd image store keeps the platforms of a tag apart, so the arm64 pull does not replace the local amd64 base image. Still, build the images of a release one after the other, never at the same time: on 2027-01-01 a parallel build published `cosyses/ubuntu:26.04` with arm64 content. Check what was published with `docker buildx imagetools inspect --format '{{json .Image.Architecture}}' <image>`.
 
 ## Building an image
 
